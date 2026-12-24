@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>GdScO₃ spectra viewer</title>
-<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script src="https://cdn.plot.ly/plotly-basic-2.35.2.min.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;700&display=swap">
 <link rel="stylesheet" href="explorer.css">
 <style>
@@ -15,7 +15,7 @@
 #back { display: none; }
 .alone #back { display: block; }
 #back a { color: #b00000; text-underline-offset: 3px; }
-@media (max-width: 480px) { #trans_plot { height: 170px; } #pl_plot { height: 300px; } }
+@media (max-width: 480px) { #trans_plot { height: 190px; } #pl_plot { height: 300px; } }
 </style>
 </head>
 <body>
@@ -36,7 +36,7 @@ const D = {"trans_wl":[225.04,225.16,225.27,225.38,225.5,225.61,225.72,225.84,22
 const S = D.spectra, COLOR = { 'Crystal A': '#0072B2', 'Crystal B': '#D55E00' };
 const UV = [225, 320], EM = [400, 720];          // axis ranges, nm
 const TOL = 2;                                    // a crystal is shown if it has a spectrum within 2 nm
-let filter = 'All', ex = 250, em = 612, uv = 250;
+let filter = 'All', ex = 266.6, em = 612, uv = 266.6;   // opens where the red lines of both crystals are strongest
 
 // Each spectrum is scaled to its highest line between 405 and 714 nm (harmonics of the laser left out).
 // Weak spectra are divided by at least 3000 counts, so noise is not blown up to full height.
@@ -57,21 +57,22 @@ function pick() {
   });
 }
 
-const font = { family: 'Arial', size: 14, color: '#1b1b1b' };
-const axis = (text, more) => Object.assign({ title: { text, standoff: 8 }, zeroline: false, ticklabelstandoff: 4 }, more);
+const font = { family: 'Arial', size: 15, color: '#1b1b1b' };
+// same look as the other plots of the site: left and bottom axis, light horizontal grid
+const axis = (text, more) => Object.assign({ title: { text, standoff: 11 }, zeroline: false, showline: true, linecolor: '#8a8a8a', ticks: 'outside', tickcolor: '#8a8a8a', ticklen: 5, gridcolor: '#e8e8e8', tickfont: { color: '#4a4a4a' } }, more);
 const conf = { responsive: true, displayModeBar: false };
 const touch = window.matchMedia('(pointer: coarse)').matches;
 
 Plotly.newPlot('trans_plot', [{ x: D.trans_wl, y: D.trans_val, mode: 'lines', line: { color: '#1b1b1b', width: 1.5 }, hovertemplate: '%{x:.1f} nm: %{y:.0f}%<extra></extra>' }], {
-  xaxis: axis('UV wavelength (nm)', { range: UV, dtick: 20 }),
-  yaxis: axis('Transmission (%)', { range: [0, 62], dtick: 20 }),
-  margin: { t: 8, r: 10, b: 46, l: 58 }, font, dragmode: false, showlegend: false, shapes: uvShapes()
+  xaxis: axis('UV wavelength (nm)', { range: UV, dtick: 20, showgrid: false }),
+  yaxis: axis('transmission (%)', { range: [0, 62], dtick: 20 }),
+  margin: { t: 8, r: 16, b: 50, l: 60 }, font, dragmode: false, showlegend: false, shapes: uvShapes()
 }, conf);
 
 function uvShapes() { return [{ type: 'line', x0: uv, x1: uv, yref: 'paper', y0: 0, y1: 1, line: { color: '#b00000', width: 3 } }]; }
 function emShapes() {
   const thin = x => ({ type: 'line', x0: x, x1: x, yref: 'paper', y0: 0, y1: 1, layer: 'below', line: { color: '#8a8a8a', width: 1, dash: 'dot' } });
-  return [{ type: 'line', x0: em, x1: em, yref: 'paper', y0: 0, y1: 1, layer: 'below', line: { color: '#1b1b1b', width: 1, dash: 'dash' } }, thin(3 * ex), thin(1.5 * ex)];
+  return [{ type: 'line', x0: em, x1: em, yref: 'paper', y0: 0, y1: 1, layer: 'below', line: { color: '#1b1b1b', width: 1, dash: 'dash' } }, thin(3 * ex), thin(1.5 * ex)].filter(d => d.x0 > EM[0] + 1 && d.x0 < EM[1]);
 }
 function emNotes() {
   const note = (x, y, text) => ({ x, yref: 'paper', y, text, showarrow: false, xanchor: x > 640 ? 'right' : 'left', yanchor: 'top', font: { size: 13, color: '#5a5a5a' }, visible: x > EM[0] && x < EM[1] });
@@ -80,9 +81,9 @@ function emNotes() {
 
 const got = pick();
 Plotly.newPlot('pl_plot', got.map((d, i) => ({ x: D.wl, y: d ? d.s : [], mode: 'lines', line: { color: Object.values(COLOR)[i], width: 1.6 }, hoverinfo: 'none' })), {
-  xaxis: axis('Emitted wavelength (nm)', { range: EM, dtick: 50 }),
-  yaxis: axis('Intensity (scaled)', { range: [0, 1.12], dtick: .5 }),
-  margin: { t: 8, r: 10, b: 48, l: 58 }, font, showlegend: false, hovermode: false, dragmode: touch ? false : 'zoom', shapes: emShapes(), annotations: emNotes()
+  xaxis: axis('emitted wavelength (nm)', { range: EM, dtick: 50, showgrid: false }),
+  yaxis: axis('intensity (scaled)', { range: [0, 1.12], dtick: .5 }),
+  margin: { t: 8, r: 16, b: 52, l: 60 }, font, showlegend: false, hovermode: false, dragmode: touch ? false : 'zoom', shapes: emShapes(), annotations: emNotes()
 }, conf);
 
 const uvEl = document.getElementById('uv'), transDiv = document.getElementById('trans_plot'), plDiv = document.getElementById('pl_plot');
