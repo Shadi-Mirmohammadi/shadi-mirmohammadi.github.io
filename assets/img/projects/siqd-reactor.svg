@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 16 680 314" width="680" height="314" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#1b1b1b">
+<defs>
+<linearGradient id="g" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#8e44ad" stop-opacity=".05"/><stop offset=".12" stop-color="#8e44ad" stop-opacity=".5"/><stop offset=".55" stop-color="#8e44ad" stop-opacity=".5"/><stop offset="1" stop-color="#8e44ad" stop-opacity="0"/></linearGradient>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b1b1b"/></marker>
+</defs>
+<rect y="16" width="680" height="314" fill="#fff"/>
+<!-- plasma and tube -->
+<rect x="92" y="122" width="330" height="66" fill="url(#g)"/>
+<rect x="66" y="120" width="390" height="70" fill="none" stroke="#1b1b1b" stroke-width="2.4"/>
+<!-- electrodes -->
+<rect x="122" y="108" width="13" height="94" fill="#1b1b1b"/><rect x="286" y="108" width="13" height="94" fill="#1b1b1b"/>
+<rect x="204" y="108" width="13" height="94" fill="#b00000"/>
+<path d="M210.500 108V52" stroke="#b00000" stroke-width="2.400" fill="none"/>
+<text x="210.500" y="40" text-anchor="middle" fill="#b00000">RF power</text>
+<text x="210.500" y="231" text-anchor="middle" fill="#7d3c98">plasma</text>
+<!-- gas in -->
+<path d="M4 155H62" stroke="#1b1b1b" stroke-width="2.400" marker-end="url(#a)"/>
+<text x="0" y="68">silane,</text><text x="0" y="94">hydrogen</text>
+<!-- crystals -->
+<g fill="#6b5a35"><circle cx="172" cy="150" r="2"/><circle cx="184" cy="168" r="2.200"/><circle cx="238" cy="143" r="3"/><circle cx="256" cy="166" r="3.300"/><circle cx="272" cy="149" r="3.600"/><circle cx="326" cy="165" r="4.500"/><circle cx="344" cy="143" r="4.500"/><circle cx="373" cy="158" r="4.500"/></g>
+<g fill="#6b5a35" stroke="#d9a400" stroke-width="3"><circle cx="410" cy="145" r="5.500"/><circle cx="426" cy="168" r="5.500"/><circle cx="442" cy="148" r="5.500"/><circle cx="534" cy="112" r="5.500"/><circle cx="534" cy="134" r="5.500"/><circle cx="534" cy="156" r="5.500"/><circle cx="534" cy="178" r="5.500"/><circle cx="534" cy="200" r="5.500"/></g>
+<!-- vapor -->
+<path d="M394 262V196" stroke="#1b1b1b" stroke-width="2.400" marker-end="url(#a)"/>
+<text x="394" y="290" text-anchor="middle">dodecene vapor</text><text x="394" y="316" text-anchor="middle">coats the crystals</text>
+<!-- mesh -->
+<path d="M456 155H494" stroke="#1b1b1b" stroke-width="2.400"/>
+<rect x="494" y="92" width="82" height="128" fill="none" stroke="#1b1b1b" stroke-width="2.400"/>
+<path d="M546 96V216" stroke="#777" stroke-width="4" stroke-dasharray="4 4"/>
+<text x="535" y="76" text-anchor="middle">mesh</text>
+<!-- pump -->
+<path d="M576 155H608" stroke="#1b1b1b" stroke-width="2.400"/>
+<circle cx="643" cy="155" r="34" fill="none" stroke="#1b1b1b" stroke-width="2.400"/><text x="643" y="161" text-anchor="middle">pump</text>
+</svg>
